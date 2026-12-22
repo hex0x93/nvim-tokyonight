@@ -1,82 +1,112 @@
 # Neovim – Tokyo Night IDE
 
-Modulare, deutsch kommentierte Einstiegskonfiguration für Arch Linux. Sie setzt Neovim 0.11.3 oder neuer voraus; 0.12+ verwendet die neue Tree-sitter-API.
+A modular, lightweight Neovim configuration for Arch Linux, featuring a Tokyo Night color scheme and a modern IDE-like development experience while preserving the traditional Vim workflow.
 
-## 1. Abhängigkeiten
+Designed to be easy to understand, customize, and extend.
 
-Auf **deinem Arch-PC / Laptop**, nicht auf der Nextcloud-VM:
+## Features
 
-    nvim --version
+- Tokyo Night colorscheme
+- Modular Lua configuration
+- Plugin management with lazy.nvim
+- LSP integration and autocompletion
+- Language server and formatter management with Mason
+- Tree-sitter syntax highlighting
+- File explorer and fuzzy finding
+- Code formatting and diagnostics
+- Integrated terminal
+- System clipboard integration
+- Keybinding discovery with which-key
 
-Für Plugins, Parser, Suche und Mason sind diese Pakete hilfreich. Prüfe den Paketnamen deiner installierten Neovim-Version; für Neovim 0.12+ benötigt der moderne Tree-sitter-Branch die CLI in der vom Plugin geforderten Version.
+## Requirements
 
-    sudo pacman -S --needed neovim git base-devel curl unzip ripgrep fd nodejs npm python python-pip tree-sitter-cli
+- Neovim 0.11.3 or newer
+- Git
+- Arch Linux or an Arch-based distribution
+- Nerd Font (recommended)
 
-Für Copy/Paste in die Desktop-Zwischenablage unter Wayland:
+Install the required dependencies:
 
-    sudo pacman -S --needed wl-clipboard
+```bash
+sudo pacman -S --needed neovim git base-devel curl unzip ripgrep fd nodejs npm python python-pip tree-sitter-cli
+```
 
-Alternativ unter X11:
+For clipboard support, install `wl-clipboard` on Wayland or `xclip` on X11.
 
-    sudo pacman -S --needed xclip
+Additional language-specific toolchains may be required depending on your development environment.
 
-Für Rust-Projekte brauchst du außerdem eine Rust-Toolchain (z. B. rustup mit rustfmt). C/C++ benötigt die jeweiligen Compiler und Build-Werkzeuge; clangd nutzt bei größeren Projekten üblicherweise compile_commands.json.
-Ein Nerd Font (z. B. JetBrainsMono Nerd Font) im Terminal ist optional, aber für Datei-Icons empfehlenswert.
+## Installation
 
-## 2. Sicher testen
+Clone the repository as a separate Neovim profile:
 
-Entpacke das ZIP aus dem Download-Verzeichnis:
+```bash
+git clone https://git.hex0x.tech/hex0x/neovim-tokyo-night.git ~/.config/nvim-tokyonight
+```
 
-    unzip -n nvim-tokyonight.zip -d ~/.config
+Launch Neovim with the new configuration:
 
-Starte das neue Profil (funktioniert auch mit Fish):
+```bash
+env NVIM_APPNAME=nvim-tokyonight nvim
+```
 
-    env NVIM_APPNAME=nvim-tokyonight nvim
+This keeps your existing Neovim configuration untouched.
 
-Das normale ~/.config/nvim bleibt unberührt. Auch Plugin-Cache und Mason-Dateien liegen in eigenen Verzeichnissen. Das erste Starten benötigt eine Internetverbindung. lazy.nvim installiert die Plugins, Mason die Language-Server und Formatter; Tree-sitter lädt Parser. Das dauert je nach System einige Minuten. Starte Neovim danach einmal neu.
+Plugins, language servers, formatters, and syntax parsers are installed automatically during the initial setup. An internet connection is required.
 
-## 3. Prüfen
+Restart Neovim once the installation is complete.
 
-- :Lazy – Plugin-Manager, Status der Installation und spätere Updates.
-- :Mason – Language-Server und Werkzeuge; bei fehlgeschlagenen Paketen steht dort der Grund.
-- :checkhealth – Gesundheitsprüfung, vor allem Clipboard und Tree-sitter.
-- :ConformInfo – installierte Formatter für die geöffnete Datei.
-- :LspInfo – Language-Server für die geöffnete Datei (bei Bedarf erst eine Datei im Projekt öffnen).
-- Falls Highlighting direkt nach Installation der Parser noch fehlt: Datei erneut öffnen oder Neovim neu starten.
-- Fehlende Rust-/C++-Projektwerkzeuge sind keine Neovim-Fehler.
+## Keybindings
 
-## 4. Tastenkombinationen
+The leader key is `Space`.
 
-- Space ist die Leader-Taste. Drücke sie und warte kurz: which-key zeigt dir die Auswahl.
-- HJKL, Normal-, Visual- und Insert-Modus bleiben wie gewohnt.
-- Ctrl+C: ausgewählten Text kopieren (nur Visual-Modus). Ohne Auswahl bleibt Ctrl+C unverändert.
-- Ctrl+V: System-Zwischenablage in Normal-, Visual- und Insert-Modus.
-- Space, v: visueller Blockmodus (Ersatz für Ctrl+V).
-- Ctrl+S / Space, w: speichern. Einige Terminals fangen Ctrl+S ab; dann Space, w nutzen.
-- Ctrl+Z (Normal-Modus): Undo. Space, r: Redo.
-- Ctrl+B / Space, e: Dateibaum.
-- Ctrl+P / Space, f, f: Datei suchen.
-- Space, f, g: Text im Projekt suchen.
-- Space, b, n / p: nächste / vorige Datei.
-- Space, b, d: Datei schließen.
-- F2: Symbol umbenennen. F12 / gd: Definition. K: Dokumentation. gr: Referenzen.
-- Space, c, a: Code-Aktion. Space, c, d: Fehlerdetails.
-- Space, c, f: formatieren, bewusst nur auf Anforderung.
-- Space, x, x: Diagnosen. Space, t: Terminal.
-- Tab / Shift+Tab: Autocomplete (in Snippets auch Tab-Navigation).
-- Escape: zurück in den Normalmodus bzw. Suchmarkierungen entfernen.
-- :q oder Space, q: Fenster schließen.
+| Keybinding | Action |
+|---|---|
+| `Ctrl + S` | Save file |
+| `Ctrl + B` | Toggle file explorer |
+| `Ctrl + P` | Find files |
+| `<leader>fg` | Search project |
+| `<leader>bn` | Next buffer |
+| `<leader>bp` | Previous buffer |
+| `<leader>bd` | Close buffer |
+| `<leader>cf` | Format code |
+| `<leader>ca` | Code actions |
+| `<leader>cd` | Diagnostic details |
+| `<leader>xx` | Show diagnostics |
+| `<leader>t` | Open terminal |
+| `<leader>v` | Visual block mode |
+| `F2` | Rename symbol |
+| `F12` / `gd` | Go to definition |
+| `K` | Show documentation |
+| `gr` | Find references |
 
-Wenn das Terminal Ctrl+V oder Ctrl+C selbst abfängt, müssen seine Keybindings ggf. angepasst werden. Alternativ funktionieren die normalen y/p-Tasten mit der Systemzwischenablage.
+Press `Space` to discover additional keybindings through which-key.
 
-## 5. Später übernehmen oder Dotfiles sichern
+## Useful Commands
 
-Du kannst dauerhaft mit dem Profil arbeiten oder nach dem Test das Verzeichnis nach ~/.config/nvim verschieben. Falls dort bereits eine alte Konfiguration liegt, sichere sie vorher; überschreibe nichts blind. Wenn du das getrennte Profil beibehältst, kannst du z. B. in Fish eine Funktion namens nvim-ide anlegen, die env NVIM_APPNAME=nvim-tokyonight nvim $argv aufruft.
+| Command | Description |
+|---|---|
+| `:Lazy` | Manage plugins |
+| `:Mason` | Manage language servers and tools |
+| `:checkhealth` | Check configuration health |
+| `:LspInfo` | Inspect active language servers |
+| `:ConformInfo` | Inspect available formatters |
 
-Für OneDev: Committe die Lua-Dateien, README.md, .gitignore und nach dem ersten Start die automatisch generierte lazy-lock.json. Die Lockdatei erleichtert identische Plugin-Versionen auf PC und Laptop. Die heruntergeladenen Plugins, Parser und Language-Server gehören dagegen nicht ins Repo.
+## Customization
 
-## Wichtige Hinweise
+The configuration is organized into modular Lua files, making it easy to modify plugins, keybindings, editor settings, and language-specific options.
 
-Die Konfiguration installiert Plugins und Developer-Tools aus deren üblichen Online-Quellen. Prüfe diese bei Bedarf und behalte lazy-lock.json im Versionsmanagement. Updates werden bewusst nicht automatisch durchgeführt. Prüfe insbesondere Versionsanforderungen, wenn Arch später Neovim aktualisiert.
+Configuration comments are currently written in German.
 
-Ein vollständiger Start mit heruntergeladenen Plugins und Language-Servern konnte im Erstellungssystem nicht ausgeführt werden. Die Lua-Dateien wurden syntaktisch überprüft. Die Erstinstallation auf deinem Arch-System ist daher der eigentliche Funktionstest.
+Plugin versions are tracked through `lazy-lock.json` to improve reproducibility across installations. Updates are performed manually.
+
+## Compatibility
+
+This configuration primarily targets Arch Linux and Arch-based distributions. Other Linux distributions may work with the appropriate dependencies.
+
+Tree-sitter and language-specific tools may require additional setup depending on your installed Neovim version.
+
+## Philosophy
+
+A modern development environment without sacrificing the simplicity, flexibility, and keyboard-driven workflow of Neovim.
+
+**Happy coding!**
