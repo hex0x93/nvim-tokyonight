@@ -110,3 +110,10 @@ Tree-sitter and language-specific tools may require additional setup depending o
 A modern development environment without sacrificing the simplicity, flexibility, and keyboard-driven workflow of Neovim.
 
 **Happy coding!**
+
+
+## Screenshots
+
+| Editor Overview | File Explorer | Keybinding Discovery |
+| :---: | :---: | :---: |
+| ![Editor](screenshots/overview.png) | ![Explorer](screenshots/explorer.png) | ![Which-key](screenshots/which-key.png) |
